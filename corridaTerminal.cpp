@@ -13,41 +13,46 @@ struct Carro {
 };
 
 
-void validaMovimentoCarro (char tecla) { //impede que o carro saia da pista + consome combustível e atualiza posição do carro se o movimento for válido.
-    Carro carro;
+void validaMovimentoCarro (Carro &carro,char tecla) { //impede que o carro saia da pista + consome combustível e atualiza posição do carro se o movimento for válido.
+    
     switch (tecla){
-        case 'W':
-            carro.coluna ++;
-            carro.combustivel --;
-            break;
-        case 'S':
-            if (carro.coluna == 1) //esse caso só vai ocorrer no início do jogo, porque a linha de chegada vai sumir do terminal conforme o jogo vai rolando;
+        case 'D':
+            if (carro.coluna == COLUNAS - 1) //limite da pista
                 return;
-            else 
+            else {
+                carro.coluna ++;
+                carro.combustivel --;
+            }
+            break;
+        case 'A':
+            if (carro.coluna == 0) //esse caso só vai ocorrer no início do jogo, porque a linha de chegada vai sumir do terminal conforme o jogo vai rolando;
+                return;
+            else { //coloquei chaves aqui pq nao ia pegar o combustivel do carro 
                 carro.coluna --;
                 carro.combustivel --;
+            }
                 break;
-        case 'A':
-            if (carro.linha == 1/*limite da pista*/)
+        case 'W':
+            if (carro.linha == 0/*limite da pista*/)
                 return;
-            else 
+            else {
                 carro.linha --;
                 carro.combustivel --;
+            }
                 break;
-        case 'D':
+        case 'S':
             if (carro.linha == 7/*limite da pista*/) 
                 return;
-            else
+            else {
                 carro.linha ++;
                 carro.combustivel --;
+            }
             break;
     }
 }
 
-void imprimeCabecalho() { // Literalmente so vai imprimir a gasolina e a pontuacao
-    Carro carro;
-    carro.combustivel = 40;
-
+void imprimeCabecalho(Carro &carro) { // Literalmente so vai imprimir a gasolina e a pontuacao
+    
     cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" <<endl;
 }
 
@@ -62,7 +67,7 @@ void imprimeBorda() { // Literalmente so vai imprimir as bordas de cima
 }
 
 
-void imprimePista() {
+void imprimePista(Carro &carro) { // Literalmente so vai imprimir a pista, com o carro na posição correta
     
     char pista[LINHAS][COLUNAS] = {
     {' ', ' ', ' ', ' ', ' ', '#', ' ', ' ', ' ', ' '},
@@ -75,7 +80,7 @@ void imprimePista() {
     {' ', ' ', ' ', ' ', 'F', ' ', '#', ' ', ' ', 'E'}
 };
 
-    imprimeCabecalho();
+    imprimeCabecalho(carro);
     imprimeBorda();
 
     for(int i=0; i<8; i++) {
@@ -113,6 +118,7 @@ char lerTecla() {
 
 bool moverCarro(char tecla) {
 //fiz uma parecida já
+//pode arrancar isso aq fora ent
 }
 
 
@@ -121,11 +127,17 @@ bool moverCarro(char tecla) {
 
 
 int main() {
+    Carro carro; // coloquei o carro na main pq se eu colocar ele dentro da função, ele vai ser destruido e recriado a cada vez que a função for chamada, ai essa porra nao vai andar nunca
+    carro.combustivel = 30; // coloquei 30 só como exemplo, a gente pode mudar depois 
+    carro.linha = 4;
+    carro.coluna = 0;
 
-    imprimePista();
+    imprimePista(carro);
 
     char tecla = lerTecla();
     cout << tecla;
-    moverCarro(tecla);
+    validaMovimentoCarro(carro, tecla);
 
-}
+
+
+}    
