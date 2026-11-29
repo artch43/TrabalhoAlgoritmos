@@ -13,11 +13,42 @@ struct Carro {
 };
 
 
+void validaMovimentoCarro (char tecla) { //impede que o carro saia da pista + consome combustível e atualiza posição do carro se o movimento for válido.
+    Carro carro;
+    switch (tecla){
+        case 'W':
+            carro.coluna ++;
+            carro.combustivel --;
+            break;
+        case 'S':
+            if (carro.coluna == 1) //esse caso só vai ocorrer no início do jogo, porque a linha de chegada vai sumir do terminal conforme o jogo vai rolando;
+                return;
+            else 
+                carro.coluna --;
+                carro.combustivel --;
+                break;
+        case 'A':
+            if (carro.linha == 1/*limite da pista*/)
+                return;
+            else 
+                carro.linha --;
+                carro.combustivel --;
+                break;
+        case 'D':
+            if (carro.linha == 7/*limite da pista*/) 
+                return;
+            else
+                carro.linha ++;
+                carro.combustivel --;
+            break;
+    }
+}
+
 void imprimeCabecalho() { // Literalmente so vai imprimir a gasolina e a pontuacao
     Carro carro;
     carro.combustivel = 40;
 
-    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuação: " << carro.pontos << " pontos" <<endl;
+    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" <<endl;
 }
 
 
@@ -81,7 +112,7 @@ char lerTecla() {
 
 
 bool moverCarro(char tecla) {
-
+//fiz uma parecida já
 }
 
 
