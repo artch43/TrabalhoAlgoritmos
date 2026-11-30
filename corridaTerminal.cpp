@@ -10,90 +10,9 @@ struct Carro {
     long int pontos = 0; // ele começa com 0 pontos
     int linha;
     int coluna;
+    bool chegou = false; // chegou fica false por padrao, pro jogo rodar 
 };
 
-
-void validaMovimentoCarro (Carro &carro,char tecla) { //impede que o carro saia da pista + consome combustível e atualiza posição do carro se o movimento for válido.
-    
-    switch (tecla){
-        case 'D':
-            if (carro.coluna == COLUNAS - 1) //limite da pista
-                return;
-            else {
-                carro.coluna ++;
-                carro.combustivel --;
-            }
-            break;
-        case 'A':
-            if (carro.coluna == 0) //esse caso só vai ocorrer no início do jogo, porque a linha de chegada vai sumir do terminal conforme o jogo vai rolando;
-                return;
-            else { //coloquei chaves aqui pq nao ia pegar o combustivel do carro 
-                carro.coluna --;
-                carro.combustivel --;
-            }
-                break;
-        case 'W':
-            if (carro.linha == 0/*limite da pista*/)
-                return;
-            else {
-                carro.linha --;
-                carro.combustivel --;
-            }
-                break;
-        case 'S':
-            if (carro.linha == 7/*limite da pista*/) 
-                return;
-            else {
-                carro.linha ++;
-                carro.combustivel --;
-            }
-            break;
-    }
-}
-
-void imprimeCabecalho(Carro &carro) { // Literalmente so vai imprimir a gasolina e a pontuacao
-    
-    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" <<endl;
-}
-
-
-void imprimeBorda() { // Literalmente so vai imprimir as bordas de cima
-
-    for(int i=0; i<40; i++) {
-        cout << "-";
-    }
-
-    cout << endl; 
-}
-
-
-void imprimePista(Carro &carro) { // Literalmente so vai imprimir a pista, com o carro na posição correta
-    
-    char pista[LINHAS][COLUNAS] = {
-    {' ', ' ', ' ', ' ', ' ', '#', ' ', ' ', ' ', ' '},
-    {' ', ' ', '#', ' ', ' ', 'F', ' ', ' ', '$', ' '},
-    {' ', ' ', ' ', ' ', '#', ' ', ' ', ' ', ' ', ' '},
-    {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#', ' ', 'E'},
-    {'C', ' ', '#', ' ', '$', ' ', '$', ' ', ' ', ' '},
-    {' ', ' ', ' ', ' ', ' ', '#', ' ', ' ', ' ', ' '},
-    {' ', ' ', ' ', '#', ' ', ' ', ' ', ' ', '$', ' '},
-    {' ', ' ', ' ', ' ', 'F', ' ', '#', ' ', ' ', 'E'}
-};
-
-    imprimeCabecalho(carro);
-    imprimeBorda();
-
-    for(int i=0; i<8; i++) {
-        cout << "| ";
-        for(int j=0; j<10; j++) {
-            cout << pista[i][j] << " ";            
-        }
-        cout << "                 |"; // Tem q alterar isso aq, pq a gente vai aumentar o numero de colunas
-        cout<< endl;
-        
-    }
-    imprimeBorda();
-}
 
 
 char lerTecla() {
@@ -116,28 +35,114 @@ char lerTecla() {
 }
 
 
-bool moverCarro(char tecla) {
-//fiz uma parecida já
-//pode arrancar isso aq fora ent
+void validaMovimentoCarro (Carro &carro, char pista[][COLUNAS], char tecla) { //impede que o carro saia da pista + consome combustível e atualiza posição do carro se o movimento for válido.
+    
+    // Tem que guardar a posicao antiga do carro:
+    int linhaAntiga = carro.linha;
+    int colunaAntiga = carro.coluna;
+
+   // Agora, a gente declara a posição NOVA dele, pro carro andar:
+    int linhaNova = carro.linha;
+    int colunaNova = carro.coluna; 
+
+
+    switch(tecla) {
+        case 'w': linhaNova--; carro.combustivel--; break;
+        case 's': linhaNova++; carro.combustivel--; break;
+        case 'a': colunaNova--; carro.combustivel--; break;
+        case 'd': colunaNova++; carro.combustivel--; break;
+    }
+
+    // Fora da pista, não vai conseguir andar:
+    if(linhaNova < 0 || linhaNova >= LINHAS || colunaNova < 0 || colunaNova >= COLUNAS) {
+        return; 
+    }
+
+    // Obstáculo, também vai ser barrado:
+    if(pista[linhaNova][colunaNova] == '#') {
+        return;
+    }
+
+    // Movimento válido:
+    pista[linhaAntiga][colunaAntiga] = ' '; // A posicao antiga dele vira um espaço em branco;
+    carro.linha = linhaNova; 
+    carro.coluna = colunaNova;
+
+    if(pista[linhaNova][colunaNova] == 'E') {
+        carro.chegou = true; // Jogo vai acabar
+        cout << "Parabéns, você chegou ao fim! " << endl;
+    }
+
+    if(pista[linhaNova][colunaNova] == 'F') {
+        carro.combustivel++;
+    }
+
+    if(pista[linhaNova][colunaNova] == '$') {
+        carro.pontos++;
+    }
+
+    pista[linhaNova][colunaNova] = 'C'; // Agora, como a linhaNova e a colunaNova recebem a posicao do carro, a posicao atual dele vira 'C';
+}
+
+void imprimeCabecalho(Carro &carro) { // Literalmente so vai imprimir a gasolina e a pontuacao
+    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" <<endl;
+}
+
+void imprimeBorda() { // Literalmente so vai imprimir as bordas de cima
+
+    for(int i=0; i<40; i++) {
+        cout << "-";
+    }
+
+    cout << endl; 
 }
 
 
+void imprimePista(Carro &carro, char pista[][COLUNAS]) { // Literalmente so vai imprimir a pista, com o carro na posição correta
+
+    imprimeCabecalho(carro);
+    imprimeBorda();
+
+    for(int i=0; i<8; i++) {
+        cout << "| ";
+        for(int j=0; j<10; j++) {
+            cout << pista[i][j] << " ";            
+        }
+        cout << "                 |"; // Tem q alterar isso aq, pq a gente vai aumentar o numero de colunas
+        cout<< endl;
+        
+    }
+    imprimeBorda();
+}
 
 
-
+bool jogoAcabou(const Carro &carro) { // O jogo acabou? vai ser true se carro.chegou for true ou o combustivel <= 0
+    return carro.chegou || carro.combustivel <= 0; 
+}
 
 int main() {
+    
+    // Joguei a matriz na main pra gnt poder usar ela de parametro em tudo
+    char pista[LINHAS][COLUNAS] = {
+    {' ', ' ', ' ', ' ', ' ', '#', ' ', ' ', ' ', 'E'},
+    {' ', ' ', '#', ' ', ' ', 'F', ' ', ' ', '$', 'E'},
+    {' ', ' ', ' ', ' ', '#', ' ', ' ', ' ', ' ', 'E'},
+    {' ', ' ', ' ', ' ', ' ', ' ', ' ', '#', ' ', 'E'},
+    {'C', ' ', '#', ' ', '$', ' ', '$', ' ', ' ', 'E'},
+    {' ', ' ', ' ', ' ', ' ', '#', ' ', ' ', ' ', 'E'},
+    {' ', ' ', ' ', '#', ' ', ' ', ' ', ' ', '$', 'E'},
+    {' ', ' ', ' ', ' ', 'F', ' ', '#', ' ', ' ', 'E'}
+};
+
     Carro carro; // coloquei o carro na main pq se eu colocar ele dentro da função, ele vai ser destruido e recriado a cada vez que a função for chamada, ai essa porra nao vai andar nunca
     carro.combustivel = 30; // coloquei 30 só como exemplo, a gente pode mudar depois 
     carro.linha = 4;
     carro.coluna = 0;
-
-    imprimePista(carro);
-
-    char tecla = lerTecla();
-    cout << tecla;
-    validaMovimentoCarro(carro, tecla);
-
-
+    
+    while(!jogoAcabou(carro)) { // Loop pro jogo rodar, enquanto o for diferente de jogoAcabou;
+        imprimePista(carro, pista);
+        char tecla = lerTecla();
+        validaMovimentoCarro(carro, pista, tecla);
+    }
 
 }    
