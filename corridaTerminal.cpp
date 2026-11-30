@@ -45,7 +45,7 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNAS], char tecla) { //
     int linhaNova = carro.linha;
     int colunaNova = carro.coluna; 
 
-
+    
     switch(tecla) {
         case 'w': linhaNova--; carro.combustivel--; break;
         case 's': linhaNova++; carro.combustivel--; break;
@@ -54,7 +54,7 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNAS], char tecla) { //
     }
 
     // Fora da pista, não vai conseguir andar:
-    if(linhaNova < 0 || linhaNova >= LINHAS || colunaNova < 0 || colunaNova >= COLUNAS) {
+    if(linhaNova < 0 || linhaNova >= LINHAS || colunaNova < 0) {
         return; 
     }
 
