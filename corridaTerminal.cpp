@@ -11,6 +11,7 @@ struct Carro {
     int linha;
     int coluna;
     bool chegou = false; // chegou fica false por padrao, pro jogo rodar 
+    bool bateu = false; // fica true se o carro bater em algum obstáculo
 };
 
 
@@ -47,10 +48,10 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNAS], char tecla) { //
 
     
     switch(tecla) {
-        case 'w': linhaNova--; carro.combustivel--; break;
-        case 's': linhaNova++; carro.combustivel--; break;
-        case 'a': colunaNova--; carro.combustivel--; break;
-        case 'd': colunaNova++; carro.combustivel--; break;
+        case 'w': linhaNova--;  break;
+        case 's': linhaNova++;  break;
+        case 'a': colunaNova--;  break;
+        case 'd': colunaNova++;  break; //tirei o combustivel daqui e vou deixer ele dentro do movimento válido 
     }
 
     // Fora da pista, não vai conseguir andar:
@@ -58,20 +59,21 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNAS], char tecla) { //
         return; 
     }
 
-    // Obstáculo, também vai ser barrado:
+    // Se bater o jogo acaba
     if(pista[linhaNova][colunaNova] == '#') {
+        carro.bateu = true; // Se o carro bater, bateu vai ser true e o jogo vai acabar
         return;
     }
 
     // Movimento válido:
+    carro.combustivel--; //Passei o combustivel pra cá, pq só vai gastar combustível se o movimento for válido
     pista[linhaAntiga][colunaAntiga] = ' '; // A posicao antiga dele vira um espaço em branco;
     carro.linha = linhaNova; 
     carro.coluna = colunaNova;
 
     if(pista[linhaNova][colunaNova] == 'E') {
         carro.chegou = true; // Jogo vai acabar
-        cout << "Parabéns, você chegou ao fim! " << endl;
-    }
+ }
 
     if(pista[linhaNova][colunaNova] == 'F') {
         carro.combustivel++;
@@ -116,8 +118,8 @@ void imprimePista(Carro &carro, char pista[][COLUNAS]) { // Literalmente so vai 
 }
 
 
-bool jogoAcabou(const Carro &carro) { // O jogo acabou? vai ser true se carro.chegou for true ou o combustivel <= 0
-    return carro.chegou || carro.combustivel <= 0; 
+bool jogoAcabou(const Carro &carro) { // O jogo acabou? vai ser true se carro.chegou for true ou o combustivel <= 0 ou carro.bateu for true
+    return carro.chegou || carro.bateu || carro.combustivel <= 0 ; 
 }
 
 int main() {
@@ -145,4 +147,14 @@ int main() {
         validaMovimentoCarro(carro, pista, tecla);
     }
 
-}    
+    imprimePista(carro, pista); //pra mostrar como a pista fica no final do jogo
+
+    if(carro.chegou) {
+        cout << "Parabéns! Você chegou ao final da pista!" << endl;
+    } else if (carro.bateu) {
+        cout << "Você bateu em um obstáculo! Fim de jogo!" << endl;
+    } else {
+        cout << "Você ficou sem combustível! Fim de jogo!" << endl;
+    }
+
+}   
