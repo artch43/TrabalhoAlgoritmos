@@ -6,10 +6,10 @@ using namespace std;
 
 struct Carro {
     // O carro deve conter combustivel, pontos, linha e a coluna que ele se encontra (posicao) 
-    float combustivel; // a gente tem que definir um valor inicial pro combustivel
+    float combustivel = 20.0; // a gente tem que definir um valor inicial pro combustivel
     long int pontos = 0; // ele começa com 0 pontos
-    int linha;
-    int coluna;
+    int linha = 4;
+    int coluna = 0;
     bool chegou = false; // chegou fica false por padrao, pro jogo rodar 
     bool bateu = false; // fica true se o carro bater em algum obstáculo
 };
@@ -51,7 +51,7 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNAS], char tecla) { //
         case 'w': linhaNova--;  break;
         case 's': linhaNova++;  break;
         case 'a': colunaNova--;  break;
-        case 'd': colunaNova++;  break; //tirei o combustivel daqui e vou deixer ele dentro do movimento válido 
+        case 'd': colunaNova++;  break;
     }
 
     // Fora da pista, não vai conseguir andar:
@@ -76,12 +76,12 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNAS], char tecla) { //
  }
 
     if(pista[linhaNova][colunaNova] == 'F') {
-        carro.combustivel++;
+        carro.combustivel+=20;
     }
 
     if(pista[linhaNova][colunaNova] == '$') {
         carro.pontos++;
-    }
+    }       
 
     pista[linhaNova][colunaNova] = 'C'; // Agora, como a linhaNova e a colunaNova recebem a posicao do carro, a posicao atual dele vira 'C';
 }
@@ -92,7 +92,7 @@ void imprimeCabecalho(Carro &carro) { // Literalmente so vai imprimir a gasolina
 
 void imprimeBorda() { // Literalmente so vai imprimir as bordas de cima
 
-    for(int i=0; i<40; i++) {
+    for(int i=0; i<22; i++) {
         cout << "-";
     }
 
@@ -110,7 +110,7 @@ void imprimePista(Carro &carro, char pista[][COLUNAS]) { // Literalmente so vai 
         for(int j=0; j<10; j++) {
             cout << pista[i][j] << " ";            
         }
-        cout << "                 |"; // Tem q alterar isso aq, pq a gente vai aumentar o numero de colunas
+        cout << "|"; // Tem q alterar isso aq, pq a gente vai aumentar o numero de colunas
         cout<< endl;
         
     }
@@ -136,10 +136,7 @@ int main() {
     {' ', ' ', ' ', ' ', 'F', ' ', '#', ' ', ' ', 'E'}
 };
 
-    Carro carro; // coloquei o carro na main pq se eu colocar ele dentro da função, ele vai ser destruido e recriado a cada vez que a função for chamada, ai essa porra nao vai andar nunca
-    carro.combustivel = 30; // coloquei 30 só como exemplo, a gente pode mudar depois 
-    carro.linha = 4;
-    carro.coluna = 0;
+    Carro carro;// coloquei o carro na main pq se eu colocar ele dentro da função, ele vai ser destruido e recriado a cada vez que a função for chamada, ai essa porra nao vai andar nunca
     
     while(!jogoAcabou(carro)) { // Loop pro jogo rodar, enquanto o for diferente de jogoAcabou;
         imprimePista(carro, pista);
