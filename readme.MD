@@ -6,7 +6,7 @@
 INTEGRANTES
 - Arthur Maffeo Mayrink Neiva - 202635016
 - Arthur Francisco Lopes Homem - 202635015
-- Álvaro José - 
+- Álvaro José - 202676001
 
 
 COMPILAÇÃO
