@@ -1,23 +1,26 @@
 #include <iostream>
 #include <fstream>
 #include <cstdlib>
+
 #define  LINHA 8
 #define  COLUNA 50
+
 using namespace std;
 
 
 struct Carro {
-    // O carro deve conter combustivel, pontos, linha e a coluna que ele se encontra (posicao) 
+    //criamos uma struct pro carro, para definir as propriedades dele durante o jogo
     float combustivel = 0; 
-    int pontos = 0; // ele começa com 0 pontos
-    int linha = 4;
-    int coluna = 0; 
+    int pontos = 0; 
+    int linha = 4; 
+    int coluna = 0;
+    //foi definido que ele começasse no início da pista, ao centro
     int combustivel_recarga = 0;
     bool chegou = false; // chegou fica false por padrao, pro jogo rodar 
     bool bateu = false; // fica true se o carro bater em algum obstáculo
 };
 
-bool lerConfig(Carro &carro) {
+bool lerConfig(Carro &carro) { //função que lê o arquivo config.txt e define os paramêtros de combustível
     ifstream arq("config.txt");
     if (!arq.is_open()) {
         return false;
@@ -75,8 +78,8 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNA], char tecla) { //i
         case 'd': colunaNova++;  break;
     }
 
-    // Fora da pista, não vai conseguir andar:
-    if(linhaNova < 0 || linhaNova >= LINHA || colunaNova < 0) {
+    //Impede que o carro ultrapasse as fronteiras da pista
+    if(linhaNova < 0 || linhaNova >= LINHA || colunaNova < 0 || colunaNova >= COLUNA) {
         return; 
     }
 
@@ -97,7 +100,7 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNA], char tecla) { //i
  }
 
     if(pista[linhaNova][colunaNova] == 'F') {
-        carro.combustivel = carro.combustivel_recarga;
+        carro.combustivel += carro.combustivel_recarga;
     }
 
     if(pista[linhaNova][colunaNova] == '$') {
@@ -111,18 +114,30 @@ void imprimeCabecalho(Carro &carro) { // Literalmente so vai imprimir a gasolina
     cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" <<endl;
 }
 
+
 void imprimeBorda() { // Literalmente so vai imprimir as bordas de cima
 
-    for(int i=0; i < 103; i++) {
+    for(int i=0; i < 2 * COLUNA + 3; i++) {
         cout << "-";
     }
 
     cout << endl; 
 }
 
+void imprimeInstrucoes() {
+    cout << "========================================= CORRIDA NO TERMINAL =========================================" << endl;
+    cout << endl;
+    cout << "  OBJETIVO:  chegar ao E sem ficar sem combustivel e sem bater nos obstaculos" << endl;
+    cout << "  CONTROLES: [W] cima   [A] esquerda   [S] baixo   [D] direita   (digite e aperte Enter)" << endl;
+    cout << "  LEGENDA:   'C' carro    '#' obstaculo    'F' combustivel    '$' moeda    'E' chegada" << endl;
+    cout << endl;
+    cout << "=======================================================================================================" << endl;
+    cout << endl;
+}
 
 void imprimePista(Carro &carro, char pista[LINHA][COLUNA]) { // Literalmente so vai imprimir a pista, com o carro na posição correta
-    system("cls");
+    cout << "\033[2J\033[3J\033[H" << flush; //Deixa o terminal estático, mostrando a pista atual
+    imprimeInstrucoes();
     imprimeCabecalho(carro);
     imprimeBorda();
 
@@ -131,7 +146,7 @@ void imprimePista(Carro &carro, char pista[LINHA][COLUNA]) { // Literalmente so 
         for(int j=0; j<COLUNA; j++) {
             cout << pista[i][j] << " ";            
         }
-        cout << "|"; // Tem q alterar isso aq, pq a gente vai aumentar o numero de colunas
+        cout << "|"; 
         cout<< endl;
         
     }

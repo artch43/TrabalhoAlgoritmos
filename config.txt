@@ -1,2 +1,2 @@
 combustivel_Inicial 30
-combustivel_Recarga 30
+combustivel_Recarga 15
