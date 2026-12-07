@@ -1,6 +1,5 @@
 #include <iostream>
 #include <fstream>
-#include <cstdlib>
 
 #define  LINHA 8
 #define  COLUNA 50
@@ -10,7 +9,7 @@ using namespace std;
 
 struct Carro {
     //criamos uma struct pro carro, para definir as propriedades dele durante o jogo
-    float combustivel = 0; 
+    int combustivel = 0; 
     int pontos = 0; 
     int linha = 4; 
     int coluna = 0;
@@ -22,16 +21,16 @@ struct Carro {
 
 bool lerConfig(Carro &carro) { //função que lê o arquivo config.txt e define os paramêtros de combustível
     ifstream arq("config.txt");
-    if (!arq.is_open()) {
+    if (!arq.is_open()) { // método que verifica se o arquivo foi realmente aberto
         return false;
     }
 
-    char lixo[50];
-    char lixo2[50]; // guarda o texto "combustivel_inicial", que a gente ignora
-    arq >> lixo >> carro.combustivel;
+    char lixo[100];
+    char lixo2[100]; 
+    arq >> lixo >> carro.combustivel; // lê do arquivo, guarda o texto no vetor de caractere e o número na variável que desejamos
     arq >> lixo2 >> carro.combustivel_recarga;
 
-    if (arq.fail()) { // arquivo vazio ou com valor errado
+    if (arq.fail()) { // método que checa se a leitura foi feita corretamente (mesmo tipo da variável/conteúdo vazio)
         arq.close();
         return false;
     }
@@ -52,7 +51,7 @@ char lerTecla() {
         }
 
         if(tecla != 'w' && tecla != 'a' && tecla != 's' && tecla != 'd') {
-            cout << "Tecla inválida! Use 'W', 'A', 'S', 'D'" << endl; // Erro se inserir tecla inválida
+            cout << "Tecla invalida! Use 'W', 'A', 'S', 'D'" << endl; // Erro se inserir tecla inválida
         }
     } 
 
@@ -115,7 +114,7 @@ void imprimeCabecalho(Carro &carro) { // Literalmente so vai imprimir a gasolina
 }
 
 
-void imprimeBorda() { // Literalmente so vai imprimir as bordas de cima
+void imprimeBorda() { // Imprime borda horizontal
 
     for(int i=0; i < 2 * COLUNA + 3; i++) {
         cout << "-";
@@ -181,7 +180,7 @@ int main() {
     
     char pista[LINHA][COLUNA];
     
-    Carro carro;// coloquei o carro na main pq se eu colocar ele dentro da função, ele vai ser destruido e recriado a cada vez que a função for chamada, ai essa porra nao vai andar nunca
+    Carro carro;
 
     if (!lerConfig(carro)) {
     cout << "Erro ao ler config.txt" << endl;
