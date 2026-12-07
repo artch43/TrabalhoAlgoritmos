@@ -111,8 +111,17 @@ void validaMovimentoCarro (Carro &carro, char pista[][COLUNA], char tecla) { //i
     pista[linhaNova][colunaNova] = 'C'; // Agora, como a linhaNova e a colunaNova recebem a posicao do carro, a posicao atual dele vira 'C';
 }
 
-void imprimeCabecalho(Carro &carro) { // Literalmente so vai imprimir a gasolina e a pontuacao
-    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" <<endl;
+void imprimeCabecalho(Carro &carro, time_t inicio) { // Literalmente so vai imprimir a gasolina e a pontuacao
+    int decorrido = (int) difftime(time(NULL), inicio);
+    int min = decorrido / 60;
+    int seg = decorrido % 60;
+
+    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" << "  " << "Tempo: ";
+    if(min < 10) cout << "0";
+    cout << min << ":";
+    if(seg < 10) cout << "0";
+    cout << seg << ":" <<endl;
+    
 }
 
 
@@ -157,10 +166,10 @@ void imprimeInstrucoes() {
     cout << endl;
 }
 
-void imprimePista(Carro &carro, char pista[LINHA][COLUNA]) { // Literalmente so vai imprimir a pista, com o carro na posição correta
+void imprimePista(Carro &carro, char pista[LINHA][COLUNA], time_t inicio) { // Literalmente so vai imprimir a pista, com o carro na posição correta
     cout << "\033[2J\033[3J\033[H" << flush; //Deixa o terminal estático, mostrando a pista atual
     imprimeInstrucoes();
-    imprimeCabecalho(carro);
+    imprimeCabecalho(carro, inicio);
     imprimeBorda();
 
     for(int i=0; i<LINHA; i++) {
@@ -239,14 +248,14 @@ int main() {
         time_t inicio = time(NULL);
 
         while(!jogoAcabou(carro)) { // Loop pro jogo rodar, enquanto o for diferente de jogoAcabou;
-            imprimePista(carro, pista);
+            imprimePista(carro, pista, inicio);
             char tecla = lerTecla();
             validaMovimentoCarro(carro, pista, tecla);
         }
 
         time_t fim = time(NULL);
 
-        imprimePista(carro, pista); //pra mostrar como a pista fica no final do jogo
+        imprimePista(carro, pista, inicio); //pra mostrar como a pista fica no final do jogo
 
         if(carro.chegou) {
             cout << "Parabens! Voce chegou ao final da pista!" << endl;

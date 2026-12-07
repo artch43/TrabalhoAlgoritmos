@@ -68,6 +68,10 @@ FUNCIONALIDADES IMPLEMENTADAS
   inválida são recusadas com mensagem de erro.
 - Se o config.txt ou a pista escolhida não puderem ser abertos,
   o programa exibe uma mensagem de erro e encerra.
+  - Cronômetro: o tempo decorrido da partida (minutos:segundos) é exibido no
+  cabeçalho e atualizado a cada jogada. Ao final, é mostrado o
+  tempo total de jogo e, em caso de vitória, o recorde de menor
+  tempo daquele nível.
 
 
 DECISÕES DE IMPLEMENTAÇÃO
