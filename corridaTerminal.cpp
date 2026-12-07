@@ -1,5 +1,6 @@
 #include <iostream>
 #include <fstream>
+#include <cstring>
 
 #define  LINHA 8
 #define  COLUNA 50
@@ -123,6 +124,25 @@ void imprimeBorda() { // Imprime borda horizontal
     cout << endl; 
 }
 
+int escolherDificuldade() {
+    int nivel;
+
+    cout << "Escolha a dificuldade:" << endl;
+    cout << "1 - Fácil" << endl;
+    cout << "2 - Médio" << endl;
+    cout << "3 - Difícil" << endl;
+    
+    cin >> nivel;
+
+    while(nivel < 1 || nivel > 3) {
+        cout << "Opção inválida! Digite 1, 2 ou 3: ";
+        cin >> nivel;
+    }
+
+    return nivel;
+}
+
+
 void imprimeInstrucoes() {
     cout << "========================================= CORRIDA NO TERMINAL =========================================" << endl;
     cout << endl;
@@ -152,8 +172,8 @@ void imprimePista(Carro &carro, char pista[LINHA][COLUNA]) { // Literalmente so 
     imprimeBorda();
 }
 
-bool lerPista(char pista[][COLUNA], Carro &carro){
-    ifstream arq("pista.txt");
+bool lerPista(char pista[][COLUNA], Carro &carro, const char nomeArquivo[]){
+    ifstream arq(nomeArquivo);
     if (!arq.is_open()) {
         return false;
     }
@@ -178,17 +198,31 @@ bool jogoAcabou(const Carro &carro) { // O jogo acabou? vai ser true se carro.ch
 
 int main() {
     
+    int nivel = escolherDificuldade();
+
+    char nomePista[20];
+
+    if(nivel == 1) strcpy(nomePista,"pista1.txt");
+    else if(nivel == 2) strcpy(nomePista, "pista2.txt");
+    else strcpy(nomePista, "pista3.txt");
+
     char pista[LINHA][COLUNA];
     
     Carro carro;
+
+    ifstream arq(nomePista);
+    if(!arq) {
+        cout << "Erro ao abrir " << nomePista << endl;
+        return 1;
+    }
 
     if (!lerConfig(carro)) {
     cout << "Erro ao ler config.txt" << endl;
     return 1;
     }
 
-    if (!lerPista(pista, carro)) {
-    cout << "Erro ao abrir pista.txt" << endl;
+    if (!lerPista(pista, carro, nomePista)) {
+    cout << "Erro ao abrir " << nomePista << endl;
     return 1;
     }
 
@@ -207,5 +241,7 @@ int main() {
     } else {
         cout << "Voce ficou sem combustivel! Fim de jogo!" << endl;
     }
+
+    cout << "Pontuação final: " << carro.pontos << " pontos" << endl;
 
 }   
