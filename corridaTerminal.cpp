@@ -116,7 +116,7 @@ void imprimeCabecalho(Carro &carro, time_t inicio) { // Literalmente so vai impr
     int min = decorrido / 60;
     int seg = decorrido % 60;
 
-    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" << "  " << "Tempo: ";
+    cout << "Gasolina: " << carro.combustivel << "L" <<"   " << "Pontuacao: " << carro.pontos << " pontos" << "  " << "Tempo ";
     if(min < 10) cout << "0";
     cout << min << ":";
     if(seg < 10) cout << "0";
