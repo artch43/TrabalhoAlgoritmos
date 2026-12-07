@@ -1,6 +1,7 @@
 #include <iostream>
 #include <fstream>
 #include <cstring>
+#include <ctime>
 
 #define  LINHA 8
 #define  COLUNA 50
@@ -137,7 +138,7 @@ int escolherDificuldade() {
     while(nivel < 1 || nivel > 3) {
         cin.clear(); // tava dando bug qnd digitava uma letra
         cin.ignore(10000, '\n');
-        cout << "Opção invalida! Digite 1, 2 ou 3: ";
+        cout << "Opcao invalida! Digite 1, 2 ou 3: ";
         cin >> nivel;
     }
 
@@ -199,51 +200,82 @@ bool jogoAcabou(const Carro &carro) { // O jogo acabou? vai ser true se carro.ch
 }
 
 int main() {
+
+    int recorde[3] = {-1, -1, -1}; //estabelece um recorde para cada nível
+    char resposta; //guarda a resposta no fim do "do-while", não precisa de valor, porque essa estrutura executa o ciclo pelo menos uma vez
     
-    int nivel = escolherDificuldade();
+    do {
+        int nivel = escolherDificuldade();
 
-    char nomePista[20];
+        char nomePista[20];
 
-    if(nivel == 1) strcpy(nomePista,"pista1.txt");
-    else if(nivel == 2) strcpy(nomePista, "pista2.txt");
-    else strcpy(nomePista, "pista3.txt");
+        if (nivel == 1) 
+            strcpy(nomePista,"pista1.txt");
+        else if(nivel == 2) 
+            strcpy(nomePista, "pista2.txt");
+        else 
+            strcpy(nomePista, "pista3.txt");
 
-    char pista[LINHA][COLUNA];
-    
-    Carro carro;
+        char pista[LINHA][COLUNA];
+        
+        Carro carro;
 
-    ifstream arq(nomePista);
-    if(!arq) {
-        cout << "Erro ao abrir " << nomePista << endl;
-        return 1;
+        ifstream arq(nomePista);
+        if(!arq) {
+            cout << "Erro ao abrir " << nomePista << endl;
+            return 1;
+        }
+
+        if (!lerConfig(carro)) {
+            cout << "Erro ao ler config.txt" << endl;
+            return 1;
+        }
+
+        if (!lerPista(pista, carro, nomePista)) {
+            cout << "Erro ao abrir " << nomePista << endl;
+            return 1;
+        }
+
+        time_t inicio = time(NULL);
+
+        while(!jogoAcabou(carro)) { // Loop pro jogo rodar, enquanto o for diferente de jogoAcabou;
+            imprimePista(carro, pista);
+            char tecla = lerTecla();
+            validaMovimentoCarro(carro, pista, tecla);
+        }
+
+        time_t fim = time(NULL);
+
+        imprimePista(carro, pista); //pra mostrar como a pista fica no final do jogo
+
+        if(carro.chegou) {
+            cout << "Parabens! Voce chegou ao final da pista!" << endl;
+        } else if (carro.bateu) {
+            cout << "Voce bateu em um obstaculo! Fim de jogo!" << endl;
+        } else {
+            cout << "Voce ficou sem combustivel! Fim de jogo!" << endl;
+        }
+        int segundos = (int) difftime(fim, inicio);
+        cout << "Pontuacao final: " << carro.pontos << " ponto(s)" << endl;
+        cout << "Tempo de jogo: " << segundos / 60 << " min " << segundos % 60 << " s" << endl;
+
+        if(carro.chegou) {
+            if(recorde[nivel - 1] == -1 || segundos < recorde[nivel - 1]) { // nivel vai de 1 a 3, o vetor de 0 a 2
+                recorde[nivel - 1] = segundos;
+                cout << "Novo recorde: " << segundos << " s!" << endl;
+            } else {
+                cout << "Recorde atual: " << recorde[nivel - 1] << " s" << endl;
+            }
+        }
+
+        cout << "Jogar de novo? (s/n) ";
+        cin >> resposta;
+
+        while (resposta != 's' && resposta != 'n' && resposta != 'N' && resposta != 'S'){
+            cout << "Opcao invalida! Digite 's' ou 'n': ";
+            cin >> resposta;
+        }
+
+        } while(resposta == 's' || resposta == 'S');
+        cout << "Obrigado por jogar!" << endl;
     }
-
-    if (!lerConfig(carro)) {
-        cout << "Erro ao ler config.txt" << endl;
-        return 1;
-    }
-
-    if (!lerPista(pista, carro, nomePista)) {
-        cout << "Erro ao abrir " << nomePista << endl;
-        return 1;
-    }
-
-    while(!jogoAcabou(carro)) { // Loop pro jogo rodar, enquanto o for diferente de jogoAcabou;
-        imprimePista(carro, pista);
-        char tecla = lerTecla();
-        validaMovimentoCarro(carro, pista, tecla);
-    }
-
-    imprimePista(carro, pista); //pra mostrar como a pista fica no final do jogo
-
-    if(carro.chegou) {
-        cout << "Parabens! Voce chegou ao final da pista!" << endl;
-    } else if (carro.bateu) {
-        cout << "Voce bateu em um obstaculo! Fim de jogo!" << endl;
-    } else {
-        cout << "Voce ficou sem combustivel! Fim de jogo!" << endl;
-    }
-
-    cout << "Pontuacao final: " << carro.pontos << " ponto(s)" << endl;
-
-}   
