@@ -92,7 +92,8 @@ LIMITAÇÕES
   mudaria a estrutura do código em função dessa biblioteca.
 - As pistas precisam ter exatamente 8 linhas de 50 caracteres.
   Arquivos com outro tamanho não são lidos corretamente.
-
+  
+** O corrida2.cpp apresenta a ideia de como gostaríamos de ter feito o trabalho, com essas funcionalidades extras.
 
 TESTES REALIZADOS
 
