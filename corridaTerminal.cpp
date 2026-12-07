@@ -10,12 +10,12 @@ using namespace std;
 
 struct Carro {
     //criamos uma struct pro carro, para definir as propriedades dele durante o jogo
-    int combustivel = 0; 
+    int combustivel; 
     int pontos = 0; 
-    int linha = 4; 
-    int coluna = 0;
+    int linha; 
+    int coluna;
     //foi definido que ele começasse no início da pista, ao centro
-    int combustivel_recarga = 0;
+    int combustivel_recarga;
     bool chegou = false; // chegou fica false por padrao, pro jogo rodar 
     bool bateu = false; // fica true se o carro bater em algum obstáculo
 };
@@ -128,16 +128,16 @@ int escolherDificuldade() {
     int nivel;
 
     cout << "Escolha a dificuldade:" << endl;
-    cout << "1 - Fácil" << endl;
-    cout << "2 - Médio" << endl;
-    cout << "3 - Difícil" << endl;
+    cout << "1 - Facil" << endl;
+    cout << "2 - Medio" << endl;
+    cout << "3 - Dificil" << endl;
     
     cin >> nivel;
 
     while(nivel < 1 || nivel > 3) {
         cin.clear(); // tava dando bug qnd digitava uma letra
         cin.ignore(10000, '\n');
-        cout << "Opção inválida! Digite 1, 2 ou 3: ";
+        cout << "Opção invalida! Digite 1, 2 ou 3: ";
         cin >> nivel;
     }
 
@@ -239,11 +239,11 @@ int main() {
     if(carro.chegou) {
         cout << "Parabens! Voce chegou ao final da pista!" << endl;
     } else if (carro.bateu) {
-        cout << "Você bateu em um obstaculo! Fim de jogo!" << endl;
+        cout << "Voce bateu em um obstaculo! Fim de jogo!" << endl;
     } else {
-        cout << "Você ficou sem combustivel! Fim de jogo!" << endl;
+        cout << "Voce ficou sem combustivel! Fim de jogo!" << endl;
     }
 
-    cout << "Pontuação final: " << carro.pontos << " ponto(s)" << endl;
+    cout << "Pontuacao final: " << carro.pontos << " ponto(s)" << endl;
 
 }   
