@@ -201,11 +201,11 @@ int main() {
     imprimePista(carro, pista); //pra mostrar como a pista fica no final do jogo
 
     if(carro.chegou) {
-        cout << "Parabéns! Você chegou ao final da pista!" << endl;
+        cout << "Parabens! Voce chegou ao final da pista!" << endl;
     } else if (carro.bateu) {
-        cout << "Você bateu em um obstáculo! Fim de jogo!" << endl;
+        cout << "Voce bateu em um obstaculo! Fim de jogo!" << endl;
     } else {
-        cout << "Você ficou sem combustível! Fim de jogo!" << endl;
+        cout << "Voce ficou sem combustivel! Fim de jogo!" << endl;
     }
 
 }   
