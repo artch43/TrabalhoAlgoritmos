@@ -135,6 +135,8 @@ int escolherDificuldade() {
     cin >> nivel;
 
     while(nivel < 1 || nivel > 3) {
+        cin.clear(); // tava dando bug qnd digitava uma letra
+        cin.ignore(10000, '\n');
         cout << "Opção inválida! Digite 1, 2 ou 3: ";
         cin >> nivel;
     }
@@ -217,13 +219,13 @@ int main() {
     }
 
     if (!lerConfig(carro)) {
-    cout << "Erro ao ler config.txt" << endl;
-    return 1;
+        cout << "Erro ao ler config.txt" << endl;
+        return 1;
     }
 
     if (!lerPista(pista, carro, nomePista)) {
-    cout << "Erro ao abrir " << nomePista << endl;
-    return 1;
+        cout << "Erro ao abrir " << nomePista << endl;
+        return 1;
     }
 
     while(!jogoAcabou(carro)) { // Loop pro jogo rodar, enquanto o for diferente de jogoAcabou;
@@ -237,11 +239,11 @@ int main() {
     if(carro.chegou) {
         cout << "Parabens! Voce chegou ao final da pista!" << endl;
     } else if (carro.bateu) {
-        cout << "Voce bateu em um obstaculo! Fim de jogo!" << endl;
+        cout << "Você bateu em um obstaculo! Fim de jogo!" << endl;
     } else {
-        cout << "Voce ficou sem combustivel! Fim de jogo!" << endl;
+        cout << "Você ficou sem combustivel! Fim de jogo!" << endl;
     }
 
-    cout << "Pontuação final: " << carro.pontos << " pontos" << endl;
+    cout << "Pontuação final: " << carro.pontos << " ponto(s)" << endl;
 
 }   
